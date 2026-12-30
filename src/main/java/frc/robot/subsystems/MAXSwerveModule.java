@@ -8,8 +8,10 @@ import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.kinematics.SwerveModulePosition;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
+import org.wpilib.telemetry.Telemetry;
 
 import com.revrobotics.spark.SparkClosedLoopController;
+import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
@@ -22,7 +24,7 @@ import frc.robot.Configs;
 import frc.robot.Constants.ModuleConstants;
 
 public class MAXSwerveModule {
-  private final SparkMax m_drivingSpark;
+  private final SparkFlex m_drivingSpark;
   private final SparkMax m_turningSpark;
 
   private final RelativeEncoder m_drivingEncoder;
@@ -31,6 +33,7 @@ public class MAXSwerveModule {
   private final SparkClosedLoopController m_drivingClosedLoopController;
   private final SparkClosedLoopController m_turningClosedLoopController;
 
+  private int turningCANId; 
   private double m_chassisAngularOffset = 0;
   private SwerveModuleVelocity m_desiredVelocity = new SwerveModuleVelocity(0.0, new Rotation2d());
 
@@ -41,7 +44,7 @@ public class MAXSwerveModule {
    * Encoder.
    */
   public MAXSwerveModule(CANPort busCANId, int drivingCANId, int turningCANId, double chassisAngularOffset) {
-    m_drivingSpark = new SparkMax(busCANId, drivingCANId, MotorType.kBrushless);
+    m_drivingSpark = new SparkFlex(busCANId, drivingCANId, MotorType.kBrushless);
     m_turningSpark = new SparkMax(busCANId, turningCANId, MotorType.kBrushless);
 
     m_drivingEncoder = m_drivingSpark.getEncoder();
@@ -61,6 +64,8 @@ public class MAXSwerveModule {
     m_chassisAngularOffset = chassisAngularOffset;
     m_desiredVelocity.angle = Rotation2d.fromRadians(getTurningAngle());
     m_drivingEncoder.setPosition(0);
+
+    this.turningCANId = turningCANId;
   }
 
   /**
@@ -129,5 +134,9 @@ public class MAXSwerveModule {
   /** Zeroes all the SwerveModule encoders. */
   public void resetEncoders() {
     m_drivingEncoder.setPosition(0);
+  }
+
+  public void periodic() {
+    Telemetry.log("Swerve/AppliedOutput/" + Integer.toString(turningCANId), m_turningSpark.getAppliedOutput().get());
   }
 }

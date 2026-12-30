@@ -1,15 +1,15 @@
 package frc.robot;
 
-import com.revrobotics.config.EncoderPreset;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+import com.revrobotics.spark.config.SparkFlexConfig;
 
 import frc.robot.Constants.ModuleConstants;
 
 public final class Configs {
     public static final class MAXSwerveModule {
-        public static final SparkMaxConfig drivingConfig = new SparkMaxConfig();
+        public static final SparkFlexConfig drivingConfig = new SparkFlexConfig();
         public static final SparkMaxConfig turningConfig = new SparkMaxConfig();
 
         static {
@@ -24,7 +24,7 @@ public final class Configs {
             drivingConfig.closedLoop
                     .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
                     // These are example gains you may need to them for your own robot!
-                    .pid(0.04, 0, 0)
+                    .pid(0.000, 0, 0)
                     .outputRange(-1, 1)
                     .feedForward.kV(drivingVelocityFeedForward);
 
@@ -34,7 +34,7 @@ public final class Configs {
 
             turningConfig.absoluteEncoder
                     // This applies to REV Through Bore Encoder V2 (use kREV_ThroughBoreEncoder for V1):
-                    .apply(EncoderPreset.kREV_ThroughBoreEncoderV2)
+                //     .apply(EncoderPreset.kREV_ThroughBoreEncoderV2)
                     // Invert the turning encoder, since the output shaft rotates in the opposite
                     // direction of the steering motor in the MAXSwerve Module.
                     .inverted(true);

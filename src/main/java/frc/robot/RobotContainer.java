@@ -12,6 +12,7 @@ import org.wpilib.command2.RunCommand;
 import org.wpilib.command2.button.JoystickButton;
 import org.wpilib.driverstation.NiDsXboxController;
 import org.wpilib.math.util.MathUtil;
+import org.wpilib.driverstation.Gamepad;
 
 /*
  * This class is where the bulk of the robot should be declared.  Since Command-based is a
@@ -24,7 +25,8 @@ public class RobotContainer {
   private final DriveSubsystem m_robotDrive = new DriveSubsystem();
 
   // The driver's controller
-  NiDsXboxController m_driverController = new NiDsXboxController(OIConstants.kDriverControllerPort);
+  // NiDsXboxController m_driverController = new NiDsXboxController(OIConstants.kDriverControllerPort);
+  private final Gamepad m_driverController = new Gamepad(0);
 
   // The robot's main loop period in seconds, used to discretize drive commands
   private final double m_period;

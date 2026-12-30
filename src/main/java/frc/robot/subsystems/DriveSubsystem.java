@@ -76,6 +76,11 @@ public class DriveSubsystem extends SubsystemBase {
             m_rearLeft.getPosition(),
             m_rearRight.getPosition()
         });
+
+    m_frontLeft.periodic();
+    m_frontRight.periodic();
+    m_rearLeft.periodic();
+    m_rearRight.periodic();
   }
 
   /**
@@ -120,7 +125,7 @@ public class DriveSubsystem extends SubsystemBase {
     double xVelocityDelivered = xVelocity * DriveConstants.kMaxVelocityMetersPerSecond;
     double yVelocityDelivered = yVelocity * DriveConstants.kMaxVelocityMetersPerSecond;
     double rotDelivered = rot * DriveConstants.kMaxAngularVelocity;
-
+    System.out.println("rotDelivered = " + rotDelivered);
     var chassisVelocities = new ChassisVelocities(xVelocityDelivered, yVelocityDelivered, rotDelivered);
     if (fieldRelative) {
       chassisVelocities = chassisVelocities.toRobotRelative(m_gyro.getRotation2d());
